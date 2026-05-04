@@ -1,0 +1,28 @@
+[project]
+name = "kv-browser"
+version = "0.1.0"
+description = "Terminal UI for browsing Azure Key Vault secrets via Azure CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "textual>=0.61.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+kv-browser = "kv_browser.app:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kv_browser*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
