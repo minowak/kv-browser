@@ -1,0 +1,2 @@
+[console_scripts]
+kv-browser = kv_browser.app:main

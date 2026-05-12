@@ -1,0 +1,24 @@
+[package]
+name = "kv-browser"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal UI for browsing Azure Key Vault secrets via Azure CLI"
+license = "MIT"
+
+[lib]
+name = "kv_browser"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kv-browser"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+crossterm = "0.28"
+ratatui = "0.29"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+assert_cmd = "2.0"

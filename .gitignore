@@ -1,9 +1,6 @@
-__pycache__/
-.pytest_cache/
 .venv/
+.pytest_cache/
+__pycache__/
 *.pyc
-*.pyo
-*.pyd
-.dist/
-build/
-*.egg-info/
+/target
+Cargo.lock

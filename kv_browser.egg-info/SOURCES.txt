@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+kv_browser/__init__.py
+kv_browser/app.py
+kv_browser/azure.py
+kv_browser.egg-info/PKG-INFO
+kv_browser.egg-info/SOURCES.txt
+kv_browser.egg-info/dependency_links.txt
+kv_browser.egg-info/entry_points.txt
+kv_browser.egg-info/requires.txt
+kv_browser.egg-info/top_level.txt
+tests/test_app.py
+tests/test_app_actions.py
+tests/test_azure.py

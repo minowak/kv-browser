@@ -1,6 +1,6 @@
 # kv-browser
 
-Simple Textual TUI for browsing Azure Key Vault secrets using the Azure CLI session from `az login`.
+Rust + `ratatui` TUI for browsing Azure Key Vault secrets using the Azure CLI session from `az login`.
 
 ## Features
 
@@ -10,26 +10,30 @@ Simple Textual TUI for browsing Azure Key Vault secrets using the Azure CLI sess
 - Secret value preview
 - Secret versions metadata pane
 - Keyboard-centric layout inspired by tools like lazygit / k9s
-- Mac system clipboard copy via `pbcopy`
+- macOS system clipboard copy via `pbcopy`
 
 ## Requirements
 
-- Python 3.11+
+- Rust 1.76+
 - Azure CLI installed and authenticated with `az login`
 - macOS `pbcopy` available for clipboard copy
 
-## Install
+## Build
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e .[dev]
+cargo build
 ```
 
 ## Run
 
 ```bash
-kv-browser
+cargo run
+```
+
+## Test
+
+```bash
+cargo test
 ```
 
 ## Keys
@@ -40,8 +44,6 @@ kv-browser
 - `r`: refresh vaults
 - `ctrl+r`: refresh secrets for current vault
 - `c`: copy selected secret value
-- `?`: open Settings
 - `h` / `l` or left / right arrows: move focus between panes
-- `j` / `k`: move up / down in lists
+- `j` / `k` or up / down arrows: move in lists
 - `tab`: move focus
-
