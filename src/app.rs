@@ -162,6 +162,32 @@ pub fn format_version_metadata(versions: &[SecretVersionItem]) -> String {
         )
 }
 
+pub fn footer_shortcuts() -> Line<'static> {
+    let key_style = Style::default()
+        .bg(Color::Black)
+        .fg(Color::White)
+        .add_modifier(Modifier::BOLD);
+
+    Line::from(vec![
+        Span::styled(" q ", key_style),
+        Span::raw(" Quit  "),
+        Span::styled(" / ", key_style),
+        Span::raw(" Search  "),
+        Span::styled(" r ", key_style),
+        Span::raw(" Refresh Vaults  "),
+        Span::styled(" ^R ", key_style),
+        Span::raw(" Refresh Secrets  "),
+        Span::styled(" c ", key_style),
+        Span::raw(" Copy Value  "),
+        Span::styled(" h/l ", key_style),
+        Span::raw(" Move Focus  "),
+        Span::styled(" j/k ", key_style),
+        Span::raw(" Move  "),
+        Span::styled(" tab ", key_style),
+        Span::raw(" Next Pane"),
+    ])
+}
+
 #[derive(Debug)]
 enum LoadMessage {
     Vaults(Result<Vec<String>, AzureCliError>),
@@ -543,6 +569,7 @@ impl KeyVaultBrowserApp {
                 Constraint::Length(1),
                 Constraint::Min(0),
                 Constraint::Length(1),
+                Constraint::Length(1),
             ])
             .split(frame.area());
 
@@ -580,6 +607,12 @@ impl KeyVaultBrowserApp {
             Paragraph::new(self.state.status.clone())
                 .style(Style::default().bg(Color::Black).fg(Color::Gray)),
             areas[2],
+        );
+
+        frame.render_widget(
+            Paragraph::new(footer_shortcuts())
+                .style(Style::default().bg(Color::DarkGray).fg(Color::White)),
+            areas[3],
         );
 
         if self.state.show_error_modal {
@@ -888,6 +921,25 @@ mod tests {
         assert_eq!(bounded_index(0, 3, 1), 1);
         assert_eq!(bounded_index(0, 3, -1), 0);
         assert_eq!(bounded_index(2, 3, 1), 2);
+    }
+
+    #[test]
+    fn footer_shortcuts_lists_expected_actions() {
+        let footer = footer_shortcuts();
+        let rendered = footer
+            .spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect::<String>();
+
+        assert!(rendered.contains("q"));
+        assert!(rendered.contains("Quit"));
+        assert!(rendered.contains("Search"));
+        assert!(rendered.contains("Refresh Vaults"));
+        assert!(rendered.contains("Refresh Secrets"));
+        assert!(rendered.contains("Copy Value"));
+        assert!(rendered.contains("Move Focus"));
+        assert!(rendered.contains("Next Pane"));
     }
 
     #[test]
